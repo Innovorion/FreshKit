@@ -21,6 +21,8 @@ namespace FreshKit
         /// <summary>Hardware tags; the app suits a PC that has any one of them. Empty means every PC.</summary>
         /// <summary>Only for source "github": how the release file's name ends.</summary>
         [DataMember(Name = "asset")] public string Asset { get; set; }
+        /// <summary>"inno" for an Inno Setup installer; a setup exe is otherwise taken to be NSIS.</summary>
+        [DataMember(Name = "installer")] public string Installer { get; set; }
         [DataMember(Name = "requires")] public string[] Requires { get; set; }
     }
 

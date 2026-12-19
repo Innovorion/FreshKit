@@ -90,8 +90,9 @@ namespace FreshKit
             {
                 var file = Path.Combine(dir, fileName);
                 File.WriteAllBytes(file, data);
-                // /S is the silent switch of the NSIS installers Tauri builds.
-                int code = await _run.RunAsync(file, "/S", onLine);
+                // /S is the silent switch of the NSIS installers Tauri builds; Inno Setup has its own.
+                var args = app.Installer == "inno" ? "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-" : "/S";
+                int code = await _run.RunAsync(file, args, onLine);
                 return code == 0 ? Result(app, InstallStatus.Installed, "Kuruldu")
                                  : Result(app, InstallStatus.Failed, $"Kurulamadı (hata {code})");
             }

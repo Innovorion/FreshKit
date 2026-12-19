@@ -80,6 +80,24 @@ public class GithubTests
         Assert.Empty(_shortcuts);
     }
 
+    [Fact] public async Task Inno_setup_gets_inno_silent_switches()
+    {
+        var app = App("Tool-Setup.exe");
+        app.Installer = "inno";
+        await Installer("Tool-Setup.exe", new byte[] { 1 }).InstallAsync(app);
+        Assert.EndsWith("Tool-Setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-", _run.Calls.Single());
+    }
+
+    [Theory]
+    [InlineData("WinForge", "https://github.com/innovorion-bit/WinForge-Indir", "WinForge-Setup.exe", "inno")]
+    [InlineData("Glowbar", "https://github.com/innovorion-bit/glowbar-indir", "Glowbar.exe", null)]
+    [InlineData("Voys", "https://github.com/innovorion-bit/voys", "x64-setup.exe", null)]
+    public void Embedded_catalog_points_at_the_download_repos(string name, string url, string asset, string installer)
+    {
+        var app = Catalog.Load(_root).Apps.Single(a => a.Name == name);
+        Assert.Equal(new[] { url, asset, installer }, new[] { app.Url, app.Asset, app.Installer });
+    }
+
     [Fact] public async Task Second_install_reports_already_installed()
     {
         var installer = Installer("Tool.exe", new byte[] { 1 });

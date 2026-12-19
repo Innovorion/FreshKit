@@ -1,8 +1,8 @@
 {
   "apps": [
     {"id": "Innovorion.Voys", "name": "Voys", "category": "Innovorion Uygulamaları", "source": "github", "url": "https://github.com/innovorion-bit/voys", "asset": "x64-setup.exe"},
-    {"id": "Innovorion.WinForge", "name": "WinForge", "category": "Innovorion Uygulamaları", "source": "github", "url": "https://github.com/innovorion-bit/WinForge", "asset": "win-x64.zip"},
-    {"id": "Innovorion.Glowbar", "name": "Glowbar", "category": "Innovorion Uygulamaları", "source": "github", "url": "https://github.com/innovorion-bit/glowbar", "asset": "Glowbar.exe"},
+    {"id": "Innovorion.WinForge", "name": "WinForge", "category": "Innovorion Uygulamaları", "source": "github", "url": "https://github.com/innovorion-bit/WinForge-Indir", "asset": "WinForge-Setup.exe", "installer": "inno"},
+    {"id": "Innovorion.Glowbar", "name": "Glowbar", "category": "Innovorion Uygulamaları", "source": "github", "url": "https://github.com/innovorion-bit/glowbar-indir", "asset": "Glowbar.exe"},
     {"id": "Google.Chrome", "name": "Google Chrome", "category": "Tarayıcı"},
     {"id": "Mozilla.Firefox", "name": "Firefox", "category": "Tarayıcı"},
     {"id": "Brave.Brave", "name": "Brave", "category": "Tarayıcı"},

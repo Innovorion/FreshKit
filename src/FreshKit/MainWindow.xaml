@@ -1,0 +1,149 @@
+<Window x:Class="FreshKit.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="FreshKit" Icon="logo.ico" Width="900" Height="680" MinWidth="640" MinHeight="460"
+        WindowStartupLocation="CenterScreen" Background="{DynamicResource Bg}" Foreground="{DynamicResource Text}" FontSize="13">
+  <DockPanel Margin="16">
+    <DockPanel DockPanel.Dock="Top">
+      <TextBox x:Name="Search" DockPanel.Dock="Right" Width="220" Padding="6,5" VerticalAlignment="Center"
+               TextChanged="Search_TextChanged" ToolTip="Program ara"/>
+      <TextBlock DockPanel.Dock="Right" Text="Ara:" Margin="0,0,8,0" VerticalAlignment="Center"/>
+      <Viewbox DockPanel.Dock="Left" Width="44" Height="44" Margin="0,0,12,0">
+        <!-- Same geometry as assets/logo.svg -->
+        <Canvas Width="64" Height="64">
+          <Rectangle Width="64" Height="64" RadiusX="14" RadiusY="14" Fill="#0F6E56"/>
+          <Path Stroke="White" StrokeThickness="6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                Data="M13,34 V48 A4,4 0 0 0 17,52 H47 A4,4 0 0 0 51,48 V34 M32,12 V38 M21,28 L32,39 L43,28"/>
+        </Canvas>
+      </Viewbox>
+      <StackPanel>
+        <TextBlock Text="FreshKit" FontSize="24" FontWeight="Bold"/>
+        <TextBlock Text="Format sonrası programlarını seç, gerisini bırak kurulsun." Foreground="{DynamicResource Muted}"/>
+      </StackPanel>
+    </DockPanel>
+
+    <WrapPanel DockPanel.Dock="Top" Margin="0,12,0,8">
+      <TextBlock Text="Hazır paketler:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+      <ItemsControl x:Name="Bundles">
+        <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate><Button Content="{Binding Name}" Click="Bundle_Click"/></DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <Button x:Name="ClearButton" Content="Seçimi temizle" Click="Clear_Click"/>
+    </WrapPanel>
+
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+      <CheckBox x:Name="AllowAll" DockPanel.Dock="Right" Content="Uyumsuzları da seçebileyim" Click="AllowAll_Click"
+                ToolTip="Takılı olmayan bir cihaz için program kurmak isterseniz"/>
+      <TextBlock x:Name="Pc" Text="Bilgisayar inceleniyor..." Foreground="{DynamicResource Muted}" TextTrimming="CharacterEllipsis"/>
+    </DockPanel>
+
+    <Border x:Name="Warning" DockPanel.Dock="Top" Background="#4A3D12" Padding="10" Margin="0,0,0,8" Visibility="Collapsed">
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Content="winget'i indir" Click="GetWinget_Click" Margin="8,0,0,0"/>
+        <TextBlock TextWrapping="Wrap" VerticalAlignment="Center"
+                   Text="winget bulunamadı. Microsoft Store'dan 'Uygulama Yükleyicisi'ni kurun veya güncelleyin, sonra FreshKit'i yeniden açın."/>
+      </DockPanel>
+    </Border>
+
+    <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+      <ProgressBar x:Name="Progress" Height="8" Margin="0,0,0,6"/>
+      <TextBlock x:Name="Status" Text="Hazırlanıyor..." TextWrapping="Wrap" Margin="0,0,0,6"/>
+      <Expander Header="Ayrıntılar" Margin="0,0,0,8">
+        <TextBox x:Name="Log" Height="110" IsReadOnly="True" VerticalScrollBarVisibility="Auto"
+                 TextWrapping="Wrap" FontFamily="Consolas" FontSize="11"/>
+      </Expander>
+      <DockPanel>
+        <Button x:Name="InstallButton" DockPanel.Dock="Right" Content="Seçilenleri kur" FontWeight="Bold" Style="{DynamicResource Primary}"
+                Margin="8,0,0,0" Click="Install_Click" IsEnabled="False"/>
+        <Button x:Name="CancelButton" DockPanel.Dock="Right" Content="Durdur" Margin="8,0,0,0"
+                Click="Cancel_Click" Visibility="Collapsed"/>
+        <WrapPanel>
+          <Button x:Name="SaveButton" Content="Listeyi kaydet" Click="Save_Click"/>
+          <Button x:Name="LoadButton" Content="Listeyi yükle" Click="Load_Click"/>
+          <Button x:Name="RetryButton" Content="Başarısızları tekrar dene" Click="Retry_Click" Visibility="Collapsed"/>
+          <Button x:Name="AdminButton" Content="Yönetici olarak yeniden başlat" Click="Admin_Click"
+                  ToolTip="Kurulum sırasında her program için onay penceresi çıkmaz"/>
+        </WrapPanel>
+      </DockPanel>
+    </StackPanel>
+
+    <Border Background="{DynamicResource Panel}" BorderBrush="{DynamicResource Line}" BorderThickness="1">
+      <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="12">
+        <ItemsControl x:Name="Apps">
+          <ItemsControl.GroupStyle>
+            <GroupStyle>
+              <GroupStyle.HeaderTemplate>
+                <DataTemplate><TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="15" Margin="0,10,0,6"/></DataTemplate>
+              </GroupStyle.HeaderTemplate>
+              <GroupStyle.ContainerStyle>
+                <Style TargetType="GroupItem">
+                  <Setter Property="Template">
+                    <Setter.Value>
+                      <ControlTemplate TargetType="GroupItem">
+                        <StackPanel>
+                          <ContentPresenter/>
+                          <ItemsPresenter/>
+                        </StackPanel>
+                      </ControlTemplate>
+                    </Setter.Value>
+                  </Setter>
+                </Style>
+              </GroupStyle.ContainerStyle>
+              <GroupStyle.Panel><ItemsPanelTemplate><StackPanel/></ItemsPanelTemplate></GroupStyle.Panel>
+            </GroupStyle>
+          </ItemsControl.GroupStyle>
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" Width="260" Margin="0,0,8,8"
+                        IsEnabled="{Binding CanSelect, Mode=OneWay}">
+                <CheckBox.Style>
+                  <Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+                    <Style.Triggers>
+                      <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.4"/></Trigger>
+                    </Style.Triggers>
+                  </Style>
+                </CheckBox.Style>
+                <StackPanel>
+                  <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+                  <TextBlock FontSize="11" Foreground="{DynamicResource Muted}" Text="{Binding Note, Mode=OneWay}" TextWrapping="Wrap" MaxWidth="230">
+                    <TextBlock.Style>
+                      <Style TargetType="TextBlock">
+                        <Style.Triggers>
+                          <Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed"/></Trigger>
+                        </Style.Triggers>
+                      </Style>
+                    </TextBlock.Style>
+                  </TextBlock>
+                  <TextBlock FontSize="11" Foreground="{DynamicResource Good}" Text="✓ kurulu">
+                    <TextBlock.Style>
+                      <Style TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                          <DataTrigger Binding="{Binding IsInstalled}" Value="True">
+                            <Setter Property="Visibility" Value="Visible"/>
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </TextBlock.Style>
+                  </TextBlock>
+                  <TextBlock FontSize="11" Foreground="{DynamicResource Info}" Text="{Binding State}" TextWrapping="Wrap" MaxWidth="230">
+                    <TextBlock.Style>
+                      <Style TargetType="TextBlock">
+                        <Style.Triggers>
+                          <Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed"/></Trigger>
+                        </Style.Triggers>
+                      </Style>
+                    </TextBlock.Style>
+                  </TextBlock>
+                </StackPanel>
+              </CheckBox>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </Border>
+  </DockPanel>
+</Window>

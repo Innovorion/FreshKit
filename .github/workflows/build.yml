@@ -1,0 +1,41 @@
+name: build
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet test tests/FreshKit.Tests
+      - run: dotnet build -c Release src/FreshKit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FreshKit
+          path: src/FreshKit/bin/Release/net48/FreshKit.exe
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: FreshKit
+      - shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (Get-FileHash FreshKit.exe -Algorithm SHA256).Hash + "  FreshKit.exe" | Set-Content FreshKit.exe.sha256
+          gh release create $env:GITHUB_REF_NAME FreshKit.exe FreshKit.exe.sha256 --repo $env:GITHUB_REPOSITORY --generate-notes

@@ -31,6 +31,19 @@ Uygulama imzalı olmadığı için Windows ilk açılışta "Windows kişisel bi
   Bazı kurucular (ör. Spotify) yönetici altında çalışmaz; onları normal modda kurun.
 - **Durdur**, devam eden kurulumu bitirir, sıradakileri başlatmaz.
 
+## Windows temizliği
+
+**Windows temizliği** sekmesi, bilgisayarınızda bulunan yapay zeka bileşenlerini (Copilot, Recall, yapay zeka hizmeti,
+Edge, Paint ve Not Defteri'ndeki yapay zeka), gereksiz hizmetleri ve hazır uygulamaları tek tek gösterir.
+İstemediklerinizi seçip silebilirsiniz.
+
+- Listeye bakmak için izin gerekmez, silmek için **yönetici izni** gerekir.
+- **Uygulamalar** tüm kullanıcılardan silinir; geri isterseniz Microsoft Store'dan kurulur.
+- **Hizmetler** kapatılmaz, tamamen silinir. Silmeden önce yedeği kayıt defterinde
+  `HKLM\SOFTWARE\FreshKit\SilinenHizmetler` altına alınır. **Geri yükle** ile dönebilirsiniz.
+- Edge, Paint, Not Defteri ve Click to Do'daki yapay zeka, programın içinde olduğu için silinemez; ayarla kapatılır ve geri açılabilir.
+- Windows'un silinmesine izin vermediği sistem paketleri zorlanmaz. Büyük bir Windows güncellemesi silinenleri geri getirebilir.
+
 ## Gereksinimler
 
 - Windows 10 veya 11 ve internet bağlantısı.

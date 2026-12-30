@@ -26,6 +26,7 @@ namespace FreshKit
         readonly Catalog _catalog;
         CancellationTokenSource _cancel;
         bool _ready;
+        const string CleanupArg = "--temizlik";
 
         readonly Func<HardwareProfile> _detect;
 
@@ -46,6 +47,8 @@ namespace FreshKit
             Apps.ItemsSource = view;
             Bundles.ItemsSource = _catalog.Bundles;
             if (IsAdmin()) AdminButton.Visibility = Visibility.Collapsed;
+            Cleanup.Start(new Cleaner(runner, new MachineRegistry()), IsAdmin(), () => RestartAsAdmin(CleanupArg));
+            if (Environment.GetCommandLineArgs().Contains(CleanupArg)) Tabs.SelectedIndex = 1;
             Loaded += OnLoaded;
         }
 
@@ -265,6 +268,11 @@ namespace FreshKit
             if (Busy && MessageBox.Show(this, "Kurulum sürüyor. Kapatırsanız sıradakiler kurulmaz. Kapatılsın mı?",
                     "FreshKit", MessageBoxButton.YesNo) != MessageBoxResult.Yes)
                 e.Cancel = true;
+            else if (Cleanup.Busy)
+            {
+                MessageBox.Show(this, "Temizlik sürüyor. Yarım kalmaması için bitmesini bekleyin.", "FreshKit");
+                e.Cancel = true;
+            }
             base.OnClosing(e);
         }
 
@@ -274,11 +282,18 @@ namespace FreshKit
                 return new WindowsPrincipal(id).IsInRole(WindowsBuiltInRole.Administrator);
         }
 
-        void Admin_Click(object sender, RoutedEventArgs e)
+        void Admin_Click(object sender, RoutedEventArgs e) => RestartAsAdmin("");
+
+        void RestartAsAdmin(string args)
         {
+            if (Busy)
+            {
+                MessageBox.Show(this, "Önce süren kurulumun bitmesini bekleyin.", "FreshKit");
+                return;
+            }
             try
             {
-                Process.Start(new ProcessStartInfo(Assembly.GetExecutingAssembly().Location) { UseShellExecute = true, Verb = "runas" });
+                Process.Start(new ProcessStartInfo(Assembly.GetExecutingAssembly().Location, args) { UseShellExecute = true, Verb = "runas" });
                 Close();
             }
             catch (Win32Exception) { } // the user declined the UAC prompt

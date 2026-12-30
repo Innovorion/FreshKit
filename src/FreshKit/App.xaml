@@ -125,5 +125,62 @@
         </Setter.Value>
       </Setter>
     </Style>
+
+    <Style TargetType="TabControl">
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TabControl">
+            <DockPanel>
+              <Border DockPanel.Dock="Top" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1">
+                <TabPanel IsItemsHost="True" Margin="16,6,16,0"/>
+              </Border>
+              <ContentPresenter ContentSource="SelectedContent"/>
+            </DockPanel>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="TabItem">
+      <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TabItem">
+            <Border x:Name="B" Background="Transparent" BorderBrush="Transparent" BorderThickness="0,0,0,2" Padding="4,6" Margin="0,0,16,0">
+              <ContentPresenter ContentSource="Header" TextElement.Foreground="{TemplateBinding Foreground}"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{StaticResource Text}"/></Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Foreground" Value="{StaticResource Text}"/>
+                <Setter TargetName="B" Property="BorderBrush" Value="#1D9E75"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="{StaticResource Info}"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <GroupStyle x:Key="Groups">
+      <GroupStyle.HeaderTemplate>
+        <DataTemplate><TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="15" Margin="0,10,0,6"/></DataTemplate>
+      </GroupStyle.HeaderTemplate>
+      <GroupStyle.ContainerStyle>
+        <Style TargetType="GroupItem">
+          <Setter Property="Template">
+            <Setter.Value>
+              <ControlTemplate TargetType="GroupItem">
+                <StackPanel>
+                  <ContentPresenter/>
+                  <ItemsPresenter/>
+                </StackPanel>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Style>
+      </GroupStyle.ContainerStyle>
+      <GroupStyle.Panel><ItemsPanelTemplate><StackPanel/></ItemsPanelTemplate></GroupStyle.Panel>
+    </GroupStyle>
   </Application.Resources>
 </Application>
